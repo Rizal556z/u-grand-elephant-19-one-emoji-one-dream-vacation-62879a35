@@ -35,6 +35,11 @@ def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
+    # Read it back: the file on disk must be exactly the entry, nothing else.
+    with open("/output/entry.txt", "r", encoding="utf-8") as f:
+        written = f.read()
+    if written != ENTRY:
+        raise SystemExit("read-back mismatch: entry.txt does not hold the entry")
     print(ENTRY)
 
 
