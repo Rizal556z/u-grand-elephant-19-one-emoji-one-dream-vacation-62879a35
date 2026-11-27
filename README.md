@@ -16,7 +16,7 @@ Mount Fuji. Not any beach — one particular mountain, one particular country, o
 
 ## How it works
 
-`main.py` (pure Python standard library, no dependencies) writes the emoji to `/output/entry.txt`, then prints it.
+`main.py` (pure Python standard library, no dependencies) validates the entry with `validate()` — exactly one emoji, 1–8 characters, never blank — writes it to `/output/entry.txt`, reads it back to confirm the file holds exactly the entry, then prints it.
 
 ## Run it
 

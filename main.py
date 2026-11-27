@@ -23,15 +23,21 @@ def _is_emoji(ch):
     )
 
 
-def main():
-    if not (MIN_LEN <= len(ENTRY) <= MAX_LEN):
+def validate(entry):
+    """Guard: the entry must be exactly one emoji, 1-8 chars, never blank."""
+    if not (MIN_LEN <= len(entry) <= MAX_LEN):
         raise SystemExit(
-            f"entry must be {MIN_LEN}-{MAX_LEN} characters, got {len(ENTRY)}"
+            f"entry must be {MIN_LEN}-{MAX_LEN} characters, got {len(entry)}"
         )
-    if not ENTRY.strip():
+    if not entry.strip():
         raise SystemExit("entry must not be whitespace-only")
-    if len(ENTRY) != 1 or not _is_emoji(ENTRY):
+    if len(entry) != 1 or not _is_emoji(entry):
         raise SystemExit("entry must be exactly one emoji")
+    return entry
+
+
+def main():
+    validate(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
